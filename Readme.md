@@ -1,81 +1,56 @@
-# Exam Seating Arrangement System
+# EXAM SEATING / ARRANGEMENT API
 
-This project is designed to help educational institutions streamline and automate the process of creating seating arrangements for exams. The application generates optimized seating plans based on student and room data provided via Excel sheets.
+<p align="center"><strong>STRUCTURED INPUT. SEATING LOGIC. GENERATED OUTPUT.</strong></p>
+<p align="center"><code>JAVA</code> · <code>SPRING BOOT</code> · <code>MAVEN</code> · <code>PDF / EXCEL</code></p>
 
-## Features
-- **Upload Excel Files**: Accepts student and room data through drag-and-drop.
-- **Dynamic Seating Arrangements**: Generates PDF seating plans dynamically.
-- **Backend**: Java Spring Boot for API handling.
-- **Frontend**: Dynamic and user-friendly UI for interaction.
+A Java backend project for generating examination seating arrangements from student and room data. It belongs to a wider project set that includes a [React frontend](https://github.com/01neelesh/Seat-Chart-Generator-) and a [Java seating application](https://github.com/01neelesh/Exam-Seating-Arrangement-).
 
-## Tech Stack
-- **Backend**: Spring Boot, Maven, Java
-- **Frontend**: HTML, CSS, JavaScript 
-- **Database**:  MySQL
-- **PDF Generation**: Apache POI and iText
-- **Deployment**: Railway
+## Project scope
 
-## Prerequisites
-- Java 17 or higher installed on your system
-- Maven installed
-- Railway account for deployment
+The project is intended to accept student and room information, apply an allocation strategy, and produce a seating-plan document. The repository description references CSV/XLSX inputs and PDF output. Check the current controller and service implementations for the exact endpoint paths and accepted file formats.
 
-## Setup and Deployment
+## Related repositories
 
-### Local Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/01neelesh/Exam-Seating-Arrangement-api.git
-   cd exam-seating-arrangement-system
-   ```
-2. Install dependencies:
-   ```bash
-   mvn clean install
-   ```
-3. Run the application:
-   ```bash
-   mvn spring-boot:run
-   ```
-4. Access the app locally at `http://localhost:8080`.
+- [Seat Chart Generator — frontend](https://github.com/01neelesh/Seat-Chart-Generator-)
+- [Exam Seating Arrangement — Java application](https://github.com/01neelesh/Exam-Seating-Arrangement-)
 
-### Create JAR File
-1. Build the JAR file:
-   ```bash
-   mvn clean package
-   ```
-2. Locate the JAR in the `target/` directory.
+## Technology
 
-### Deploy to Railway
-1. Upload the JAR file or connect your GitHub repository to Railway.
-2. Set environment variables in Railway.
-3. Test the deployed application at the Railway-provided URL.
+- Java 17 (as specified in the existing project documentation)
+- Spring Boot
+- Maven
+- Apache POI / iText are listed in the existing project documentation for spreadsheet/PDF handling; verify the current dependency configuration before relying on a specific feature.
+- MySQL is mentioned in the existing documentation; configure only if required by the current application profile.
 
-## Frontend Interaction
-1. **Upload Data**:
-    - Drag and drop Excel files containing student and room data.
-    - Validate the file format before submission.
+## Run locally
 
-2. **Generate PDF**:
-    - Click on the "Generate Seating Plan" button.
-    - The system dynamically creates a PDF seating plan.
+**Prerequisites:** JDK 17+ and Maven.
 
-3. **Download Results**:
-    - View the generated seating plan and download it as a PDF.
+```bash
+git clone https://github.com/01neelesh/Exam-Seating-Arrangement-api.git
+cd Exam-Seating-Arrangement-api
+mvn clean install
+mvn spring-boot:run
+```
 
-## Screenshots
-1. **Upload Page**:
-    - Simple drag-and-drop interface for Excel files.
-2. **Generated Seating Plan**:
-    - Dynamic seating layout with annotations like `R1C1S1`.
+The existing documentation uses port `8080`; confirm the active value in the Spring Boot configuration. Once started, inspect the API routes or OpenAPI configuration (if enabled) for the current endpoints.
 
-## Suggestions for Improvements
-1. Add **email notifications** for administrators with seating plan attachments.
-2. Allow **custom seating logic**, such as assigning alternate seats or specific rows to students with special needs.
-3. Use **React** for a smoother, single-page application (SPA) experience.
-4. Implement **role-based access** to restrict features to admins and users.
+## Build a JAR
 
-## License
-This project is licensed under the MIT License.
+```bash
+mvn clean package
+```
 
-## Contributing
-Feel free to fork this repository, make changes, and submit pull requests!
+The packaged artifact is normally written under `target/`.
+
+## Engineering notes
+
+- Validate uploaded file type, size, and required columns before processing.
+- Keep allocation rules separate from controller and PDF-rendering code.
+- Make the generated seating plan reproducible for the same input and configuration.
+- Add tests for capacity constraints, duplicate student identifiers, and incomplete room matrices.
+- Document API request/response examples once the endpoints are confirmed.
+
+---
+
+Part of an evolving exam-administration toolset.
